@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="high-contrast" data-dyslexic="false">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="SALA — Sistema Adaptativo de Lectura Autónoma para jóvenes.">
+  <title>SALA — Lectura Autónoma</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <!-- Cabecera limpia y ligera -->
+    <header class="top-bar" role="banner">
+      <div class="top-bar-left">
+        <button type="button" id="btn-back" class="nav-pill hidden" aria-label="Volver">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+          <span class="btn-label-inline" data-i18n="nav.back">Volver</span>
+        </button>
+        <button type="button" id="btn-brand-home" class="brand-btn" aria-label="Inicio de SALA">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+            </svg>
+          </span>
+          <span class="brand-title">SALA</span>
+        </button>
+      </div>
+
+      <div class="top-bar-right">
+        <button type="button" id="btn-open-settings" class="nav-pill" aria-label="Ajustes">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span class="btn-label-inline" data-i18n="nav.settings">Ajustes</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content" id="main-content" tabindex="-1">
+      <!-- ==================== 1. PANTALLA INICIO ==================== -->
+      <section id="screen-home" class="screen active" aria-labelledby="home-greeting">
+        <div class="hero-intro">
+          <h1 id="home-greeting" class="hero-title" data-i18n="home.greeting">¡Hola! ¿Qué quieres hacer hoy?</h1>
+        </div>
+
+        <!-- Tarjeta heroica principal con color sólido y botón blanco -->
+        <article class="hero-card">
+          <div class="hero-card-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+          </div>
+          <div class="hero-card-copy">
+            <h2 class="hero-card-title" data-i18n="home.readNew">Leer un texto nuevo</h2>
+            <p class="hero-card-desc" data-i18n="home.readNewDesc">Toma una foto a tu libro para entenderlo mejor.</p>
+          </div>
+          <button type="button" id="btn-go-scanner" class="btn btn-hero-white">
+            <span data-i18n="home.scanCta">Escanear libro</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/>
+              <path d="M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </article>
+
+        <!-- Dos tarjetas horizontales limpias tipo lista -->
+        <div class="home-list">
+          <button type="button" id="btn-go-repository" class="list-card">
+            <span class="tile-icon tile-icon-words" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+              </svg>
+            </span>
+            <span class="list-card-copy">
+              <strong data-i18n="home.myWords">Mis palabras</strong>
+              <small id="home-saved-summary">0 palabras guardadas</small>
+            </span>
+            <span class="list-card-chevron" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18l6-6-6-6"/>
+              </svg>
+            </span>
+          </button>
+
+          <button type="button" id="btn-go-quiz" class="list-card">
+            <span class="tile-icon tile-icon-quiz" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            </span>
+            <span class="list-card-copy">
+              <strong data-i18n="home.quiz">Ponerme a prueba</strong>
+              <small data-i18n="home.quizSub">Practica cuando tú quieras</small>
+            </span>
+            <span class="list-card-chevron" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18l6-6-6-6"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <!-- Tarjeta discreta de Nivel de autonomía al final -->
+        <article class="surface-card autonomy-card" aria-live="polite">
+          <div class="autonomy-header">
+            <span class="autonomy-label" data-i18n="home.autonomyLabel">Nivel de autonomía</span>
+            <span class="autonomy-value" id="autonomy-percent">20%</span>
+          </div>
+          <div class="progress-track" role="progressbar" id="autonomy-progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20" aria-label="Nivel de autonomía">
+            <div class="progress-fill" id="autonomy-fill" style="width: 20%"></div>
+          </div>
+          <p class="autonomy-caption" id="autonomy-caption" data-i18n="home.autonomyHint">Sube con cada lectura y palabra guardada.</p>
+        </article>
+      </section>
+
+      <!-- ==================== 2. PANTALLA AJUSTES ==================== -->
+      <section id="screen-settings" class="screen" aria-labelledby="settings-title">
+        <h1 id="settings-title" class="page-title" data-i18n="settings.title">Ajustes</h1>
+
+        <!-- Perfiles visuales orientados a la necesidad del estudiante -->
+        <div class="settings-group">
+          <h2 class="group-heading" data-i18n="settings.colorProfile">Colores de pantalla</h2>
+          <div class="theme-grid" role="radiogroup" aria-label="Colores de pantalla">
+            <button type="button" class="theme-card" data-theme-choice="high-contrast" role="radio" aria-checked="true">
+              <span class="theme-preview" aria-hidden="true">
+                <span class="swatch-bar" style="background:#ffffff;border:1.5px solid #cbd5e1"></span>
+                <span class="swatch-bar" style="background:#2563eb"></span>
+                <span class="swatch-bar" style="background:#047857"></span>
+              </span>
+              <span class="theme-copy">
+                <strong data-i18n="settings.themeHighContrast">Estándar</strong>
+                <small data-i18n="settings.themeHighContrastDesc">Alto contraste</small>
+              </span>
+            </button>
+
+            <button type="button" class="theme-card" data-theme-choice="deuteranopia" role="radio" aria-checked="false">
+              <span class="theme-preview" aria-hidden="true">
+                <span class="swatch-bar" style="background:#f2f5fa;border:1.5px solid #cbd5e1"></span>
+                <span class="swatch-bar" style="background:#005ab5"></span>
+                <span class="swatch-bar" style="background:#c25e00"></span>
+              </span>
+              <span class="theme-copy">
+                <strong data-i18n="settings.themeDeuteranopia">Daltonismo Rojo-Verde</strong>
+                <small data-i18n="settings.themeDeuteranopiaDesc">Azul y ámbar</small>
+              </span>
+            </button>
+
+            <button type="button" class="theme-card" data-theme-choice="tritanopia" role="radio" aria-checked="false">
+              <span class="theme-preview" aria-hidden="true">
+                <span class="swatch-bar" style="background:#f5f3f7;border:1.5px solid #cbd5e1"></span>
+                <span class="swatch-bar" style="background:#007c77"></span>
+                <span class="swatch-bar" style="background:#c81e4e"></span>
+              </span>
+              <span class="theme-copy">
+                <strong data-i18n="settings.themeTritanopia">Daltonismo Azul-Amarillo</strong>
+                <small data-i18n="settings.themeTritanopiaDesc">Turquesa y rosa</small>
+              </span>
+            </button>
+
+            <button type="button" class="theme-card" data-theme-choice="soft-cream" role="radio" aria-checked="false">
+              <span class="theme-preview" aria-hidden="true">
+                <span class="swatch-bar" style="background:#f6efe0;border:1.5px solid #d5c7ad"></span>
+                <span class="swatch-bar" style="background:#2d6a5a"></span>
+                <span class="swatch-bar" style="background:#b8442a"></span>
+              </span>
+              <span class="theme-copy">
+                <strong data-i18n="settings.themeSoftCream">Fondo Crema Suave</strong>
+                <small data-i18n="settings.themeSoftCreamDesc">Menos brillo</small>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Letra OpenDyslexic y Velocidad de voz -->
+        <div class="settings-group">
+          <h2 class="group-heading" data-i18n="settings.readingSupport">Letra y voz</h2>
+          <article class="surface-card">
+            <div class="setting-row">
+              <div class="setting-info">
+                <label for="toggle-dyslexic" class="setting-label" data-i18n="settings.dyslexicLabel">Letra OpenDyslexic</label>
+                <p class="setting-desc" data-i18n="settings.dyslexicDesc">Letras más claras y separadas</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggle-dyslexic">
+                <span class="switch-slider" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <div class="soft-divider"></div>
+
+            <div class="speed-control">
+              <div class="speed-header">
+                <label for="speech-rate-slider" class="setting-label" data-i18n="settings.speedLabel">Velocidad de voz</label>
+                <span class="speed-pill" id="speech-rate-value">0.90x</span>
+              </div>
+              <input type="range" id="speech-rate-slider" min="0.5" max="1.25" step="0.05" value="0.9">
+              <div class="speed-scale" aria-hidden="true">
+                <span>0.5x</span>
+                <span>0.85x</span>
+                <span>1.25x</span>
+              </div>
+              <button type="button" id="btn-test-voice" class="btn btn-soft btn-sm">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                </svg>
+                <span data-i18n="settings.testVoice">Probar voz</span>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Idioma -->
+        <div class="settings-group">
+          <h2 class="group-heading" data-i18n="settings.languageLabel">Idioma</h2>
+          <div class="lang-grid" role="radiogroup" aria-label="Idioma">
+            <button type="button" class="lang-option" data-lang-choice="es" role="radio" aria-checked="true">
+              <span class="lang-code">ES</span>
+              <span>Español</span>
+            </button>
+            <button type="button" class="lang-option" data-lang-choice="en" role="radio" aria-checked="false">
+              <span class="lang-code">EN</span>
+              <span>English</span>
+            </button>
+            <button type="button" class="lang-option" data-lang-choice="pt" role="radio" aria-checked="false">
+              <span class="lang-code">PT</span>
+              <span>Português</span>
+            </button>
+            <button type="button" class="lang-option" data-lang-choice="it" role="radio" aria-checked="false">
+              <span class="lang-code">IT</span>
+              <span>Italiano</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. PANTALLA CAPTURA / ESCÁNER ==================== -->
+      <section id="screen-scanner" class="screen" aria-labelledby="scanner-title">
+        <div class="page-head">
+          <h1 id="scanner-title" class="page-title" data-i18n="scanner.title">Escanear libro</h1>
+          <p class="helper-text" data-i18n="scanner.subtitle">Captura una o varias páginas para leer más fácil.</p>
+        </div>
+
+        <!-- Dos botones grandes y claros de captura -->
+        <div class="scanner-primary-actions">
+          <button type="button" id="btn-start-camera" class="capture-big-btn capture-big-primary">
+            <span class="capture-big-icon" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 7V5a2 2 0 0 1 2-2h2"/>
+                <path d="M16 3h2a2 2 0 0 1 2 2v2"/>
+                <path d="M20 17v2a2 2 0 0 1-2 2h-2"/>
+                <path d="M8 21H6a2 2 0 0 1-2-2v-2"/>
+                <circle cx="12" cy="12" r="3.5"/>
+              </svg>
+            </span>
+            <span class="capture-big-copy">
+              <strong data-i18n="scanner.scanPages">Escanear página o páginas</strong>
+              <small data-i18n="scanner.scanPagesHint">Usa tu cámara y suma las páginas que necesites</small>
+            </span>
+          </button>
+
+          <label for="input-image-upload" class="capture-big-btn capture-big-secondary upload-label">
+            <span class="capture-big-icon" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3" ry="3"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+            </span>
+            <span class="capture-big-copy">
+              <strong data-i18n="scanner.uploadImage">Subir imagen</strong>
+              <small data-i18n="scanner.uploadImageHint">Elige una o varias fotos de tu galería</small>
+            </span>
+          </label>
+          <input type="file" id="input-image-upload" accept="image/*" multiple class="sr-only">
+        </div>
+
+        <!-- Aviso amigable si la cámara no está disponible (sin carteles bruscos) -->
+        <article id="camera-friendly-notice" class="friendly-notice hidden" role="status" aria-live="polite">
+          <span class="friendly-notice-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="16" x2="12" y2="12"/>
+              <line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+          </span>
+          <div class="friendly-notice-copy">
+            <strong data-i18n="scanner.cameraUnavailableTitle">No pudimos abrir tu cámara</strong>
+            <p data-i18n="scanner.cameraUnavailableDesc">No pasa nada. Puedes subir una imagen desde tu dispositivo o probar con un texto de ejemplo abajo.</p>
+          </div>
+        </article>
+
+        <!-- Vista de cámara en vivo para sumar 1 o varias páginas -->
+        <article id="camera-panel" class="surface-card camera-live-card hidden">
+          <video id="camera-video" autoplay playsinline muted class="camera-preview"></video>
+          <div class="media-panel-actions">
+            <button type="button" id="btn-take-photo" class="btn btn-primary btn-sm">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <circle cx="12" cy="12" r="3" fill="currentColor"/>
+              </svg>
+              <span id="take-photo-label" data-i18n="scanner.takePhoto">Capturar página</span>
+            </button>
+            <button type="button" id="btn-stop-camera" class="btn btn-soft btn-sm" data-i18n="scanner.closeCamera">Listo</button>
+          </div>
+        </article>
+
+        <canvas id="capture-canvas" class="hidden" aria-hidden="true"></canvas>
+
+        <!-- Panel listo para leer (solo aparece cuando ya hay páginas o texto cargado) -->
+        <div id="capture-ready-panel" class="capture-ready-stack hidden">
+          <article id="pages-summary-card" class="surface-card pages-summary-card hidden">
+            <div class="pages-summary-head">
+              <strong id="pages-count-label">1 página lista</strong>
+              <p id="capture-status-msg" class="pages-status-inline" aria-live="polite"></p>
+            </div>
+            <div id="pages-strip" class="pages-strip" aria-live="polite"></div>
+          </article>
+
+          <article id="selected-sample-pill" class="surface-card selected-sample-bar hidden">
+            <span class="selected-sample-label" data-i18n="scanner.readySampleLabel">Texto de ejemplo listo:</span>
+            <strong id="selected-sample-title">La fotosíntesis</strong>
+          </article>
+
+          <button type="button" id="btn-start-lesson" class="btn btn-primary btn-full btn-lg">
+            <span data-i18n="scanner.startReading">Empezar a leer</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/>
+              <path d="M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+
+          <button type="button" id="btn-toggle-editor" class="btn-link-toggle" aria-expanded="false" aria-controls="editor-accordion">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9"/>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+            </svg>
+            <span id="editor-toggle-label" data-i18n="scanner.editToggle">Corregir texto antes de leer</span>
+          </button>
+
+          <div id="editor-accordion" class="editor-accordion hidden">
+            <label for="scanner-editor" class="sr-only" data-i18n="scanner.editLabel">Tu texto</label>
+            <textarea id="scanner-editor" class="text-editor" rows="5" spellcheck="true"></textarea>
+          </div>
+        </div>
+
+        <!-- Desplegable discreto al pie para textos de ejemplo -->
+        <div class="samples-footer">
+          <button type="button" id="btn-toggle-samples" class="samples-toggle-btn" aria-expanded="false" aria-controls="samples-drawer">
+            <span id="samples-toggle-label" data-i18n="scanner.samplesToggle">¿No tienes tu libro a mano? Probar con texto de ejemplo</span>
+            <svg class="samples-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </button>
+
+          <div id="samples-drawer" class="samples-drawer hidden">
+            <div class="subject-card-grid" id="sample-list" role="radiogroup" aria-label="Textos de ejemplo"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. PANTALLA LECCIÓN (PÁRRAFO CONTINUO) ==================== -->
+      <section id="screen-lesson" class="screen" aria-labelledby="lesson-title">
+        <!-- Selector protagonista Texto original vs Texto fácil -->
+        <div class="mode-switch" role="tablist" aria-label="Versión del texto">
+          <button type="button" id="btn-mode-original" class="mode-pill" role="tab" aria-selected="false">
+            <span class="mode-pill-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+            </span>
+            <span class="mode-pill-text">
+              <strong data-i18n="lesson.originalText">Texto original</strong>
+              <small data-i18n="lesson.originalSub">Del libro</small>
+            </span>
+          </button>
+
+          <button type="button" id="btn-mode-easy" class="mode-pill active" role="tab" aria-selected="true">
+            <span class="mode-pill-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1z"/>
+              </svg>
+            </span>
+            <span class="mode-pill-text">
+              <strong data-i18n="lesson.easyText">Texto fácil</strong>
+              <small data-i18n="lesson.easySub">Más claro</small>
+            </span>
+          </button>
+        </div>
+
+        <!-- Tarjeta de lectura limpia en PÁRRAFO CONTINUO -->
+        <article class="surface-card reading-card">
+          <div class="reading-meta-row">
+            <span class="subject-badge" id="lesson-subject-badge">Ciencias Naturales</span>
+            <div class="audio-inline">
+              <button type="button" id="btn-audio-play" class="btn btn-soft btn-sm">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="5 3 19 12 5 21 5 3"/>
+                </svg>
+                <span id="audio-play-label" data-i18n="lesson.listenParagraph">Escuchar</span>
+              </button>
+              <button type="button" id="btn-audio-stop" class="icon-circle-btn hidden" aria-label="Parar audio">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <rect x="5" y="5" width="14" height="14" rx="2.5"/>
+                </svg>
+              </button>
+              <span class="speed-tag" id="lesson-speed-chip" aria-label="Velocidad actual">0.90x</span>
+            </div>
+          </div>
+
+          <h1 id="lesson-title" class="reading-title">La fotosíntesis</h1>
+
+          <!-- PÁRRAFO CONTINUO: nunca separar palabras en botones individuales -->
+          <p id="lesson-paragraph" class="reading-paragraph" lang="es"></p>
+
+          <p class="reading-hint">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="16" x2="12" y2="12"/>
+              <line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            <span data-i18n="lesson.tapHint">Toca cualquier palabra difícil para ver qué significa.</span>
+          </p>
+        </article>
+
+        <!-- Acciones finales sin presión (directo en el lienzo) -->
+        <div class="two-col-grid">
+          <button type="button" id="btn-lesson-complete" class="btn btn-success">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            <span data-i18n="lesson.markRead">Terminé de leer</span>
+          </button>
+
+          <button type="button" id="btn-lesson-to-repo" class="btn btn-surface">
+            <span data-i18n="home.myWords">Mis palabras</span>
+            <span class="inline-count" id="lesson-saved-count">0</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== 5. PANTALLA GLOSARIO VISUAL (SÍ vs NO) ==================== -->
+      <section id="screen-glossary" class="screen" aria-labelledby="glossary-word-title">
+        <div class="glossary-head">
+          <div class="glossary-title-row">
+            <h1 id="glossary-word-title" class="page-title">Fotosíntesis</h1>
+            <button type="button" id="btn-glossary-audio" class="btn btn-soft btn-sm">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              </svg>
+              <span data-i18n="glossary.listen">Escuchar</span>
+            </button>
+          </div>
+          <p id="glossary-definition" class="glossary-def"></p>
+        </div>
+
+        <!-- Contraste visual directo (sin caja exterior envolvente) -->
+        <div class="contrast-grid">
+          <figure class="contrast-card contrast-no">
+            <div class="contrast-badge badge-no">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+              <span data-i18n="glossary.noLabel">NO es</span>
+            </div>
+            <div id="glossary-svg-no" class="svg-stage" role="img" aria-label="No es"></div>
+            <figcaption id="glossary-caption-no" class="contrast-caption"></figcaption>
+          </figure>
+
+          <figure class="contrast-card contrast-yes">
+            <div class="contrast-badge badge-yes">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              <span data-i18n="glossary.yesLabel">SÍ es</span>
+            </div>
+            <div id="glossary-svg-yes" class="svg-stage" role="img" aria-label="Sí es"></div>
+            <figcaption id="glossary-caption-yes" class="contrast-caption"></figcaption>
+          </figure>
+        </div>
+
+        <!-- Pista + Ejemplo en una sola tarjeta limpia -->
+        <article class="surface-card glossary-notes">
+          <div class="note-item">
+            <strong data-i18n="glossary.memoryTipTitle">Truco para recordar</strong>
+            <p id="glossary-memory-tip"></p>
+          </div>
+          <div class="soft-divider"></div>
+          <div class="note-item">
+            <strong data-i18n="glossary.exampleTitle">En la vida diaria</strong>
+            <p id="glossary-daily-example"></p>
+          </div>
+        </article>
+
+        <div class="two-col-grid">
+          <button type="button" id="btn-glossary-save" class="btn btn-surface" data-i18n="toast.saveWord">Guardar en Mis palabras</button>
+          <button type="button" id="btn-glossary-return" class="btn btn-primary" data-i18n="glossary.returnToReading">Volver a la lectura</button>
+        </div>
+      </section>
+
+      <!-- ==================== 6. PANTALLA MIS PALABRAS ==================== -->
+      <section id="screen-repository" class="screen" aria-labelledby="repo-title">
+        <div class="page-head">
+          <h1 id="repo-title" class="page-title" data-i18n="repo.title">Mis palabras</h1>
+          <p id="repo-summary" class="helper-text"></p>
+        </div>
+
+        <div id="repo-list" class="repo-list" aria-live="polite"></div>
+
+        <article id="repo-empty" class="surface-card empty-state hidden">
+          <span class="empty-icon" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+            </svg>
+          </span>
+          <p data-i18n="repo.emptyTitle">Tu lista está vacía</p>
+          <span class="helper-text" data-i18n="repo.emptyDesc">Toca una palabra al leer y guárdala aquí.</span>
+        </article>
+
+        <div class="two-col-grid">
+          <button type="button" id="btn-repo-read" class="btn btn-surface" data-i18n="repo.goRead">Leer un texto</button>
+          <button type="button" id="btn-repo-quiz" class="btn btn-primary" data-i18n="home.quiz">Ponerme a prueba</button>
+        </div>
+      </section>
+
+      <!-- ==================== 7. PANTALLA PONERME A PRUEBA (OPCIONAL) ==================== -->
+      <section id="screen-quiz" class="screen" aria-labelledby="quiz-title">
+        <div class="quiz-top-row">
+          <h1 id="quiz-title" class="page-title" data-i18n="quiz.title">Ponerme a prueba</h1>
+          <span id="quiz-progress-badge" class="speed-pill">1 / 1</span>
+        </div>
+
+        <div id="quiz-mode-bar" class="mode-switch mode-switch-compact" role="tablist" aria-label="Forma de responder">
+          <button type="button" id="btn-quiz-mode-visual" class="mode-pill active" role="tab" aria-selected="true">
+            <strong data-i18n="quiz.modeVisual">Con dibujos</strong>
+          </button>
+          <button type="button" id="btn-quiz-mode-voice" class="mode-pill" role="tab" aria-selected="false">
+            <strong data-i18n="quiz.modeVoice">Con mi voz</strong>
+          </button>
+        </div>
+
+        <article id="quiz-empty-state" class="surface-card empty-state hidden">
+          <span class="empty-icon" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </span>
+          <p data-i18n="quiz.needWordsTitle">Guarda una palabra primero</p>
+          <span class="helper-text" data-i18n="quiz.needWordsDesc">Aquí practicas solo con las palabras que tú guardes.</span>
+          <button type="button" id="btn-quiz-go-read" class="btn btn-primary" data-i18n="home.readNew">Leer un texto</button>
+        </article>
+
+        <div id="quiz-active-area" class="quiz-stage">
+          <article class="surface-card quiz-prompt-card">
+            <div class="quiz-prompt-row">
+              <div>
+                <p class="helper-text" id="quiz-instruction"></p>
+                <h2 id="quiz-target-word" class="quiz-word"></h2>
+              </div>
+              <button type="button" id="btn-quiz-listen" class="icon-circle-btn icon-circle-lg" aria-label="Escuchar palabra">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Opciones visuales directas -->
+          <div id="quiz-visual-panel" class="contrast-grid quiz-choices">
+            <button type="button" class="quiz-choice-card" id="quiz-choice-a" data-choice-index="0">
+              <div class="svg-stage" id="quiz-svg-a"></div>
+              <span class="quiz-choice-caption" id="quiz-caption-a"></span>
+            </button>
+            <button type="button" class="quiz-choice-card" id="quiz-choice-b" data-choice-index="1">
+              <div class="svg-stage" id="quiz-svg-b"></div>
+              <span class="quiz-choice-caption" id="quiz-caption-b"></span>
+            </button>
+          </div>
+
+          <!-- Panel de voz limpio -->
+          <article id="quiz-voice-panel" class="surface-card voice-panel hidden">
+            <button type="button" id="btn-quiz-mic" class="mic-btn" aria-pressed="false">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="23"/>
+                <line x1="8" y1="23" x2="16" y2="23"/>
+              </svg>
+              <span id="quiz-mic-label" data-i18n="quiz.tapToSpeak">Tocar y hablar</span>
+            </button>
+            <p id="quiz-transcript" class="transcript-box" aria-live="polite"></p>
+
+            <div id="quiz-text-fallback" class="fallback-row hidden">
+              <input type="text" id="quiz-fallback-input" class="text-input" aria-label="Escribe tu respuesta">
+              <button type="button" id="btn-quiz-fallback-check" class="btn btn-primary btn-sm" data-i18n="quiz.checkAnswer">Listo</button>
+            </div>
+          </article>
+        </div>
+
+        <div id="quiz-feedback-card" class="quiz-footer">
+          <div id="quiz-feedback-box" class="feedback-banner" aria-live="polite">
+            <p id="quiz-feedback-text" data-i18n="quiz.readyHint">Sin prisa. Elige un dibujo o explícalo.</p>
+          </div>
+          <div class="two-col-grid">
+            <button type="button" id="btn-quiz-next" class="btn btn-primary" data-i18n="quiz.nextWord">Siguiente</button>
+            <button type="button" id="btn-quiz-finish" class="btn btn-surface" data-i18n="quiz.backHome">Inicio</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Fondo suave del toast inferior -->
+    <div id="toast-backdrop" class="toast-backdrop" aria-hidden="true"></div>
+
+    <!-- ==================== TOAST INFERIOR MODERNO (PALABRA TOCADA) ==================== -->
+    <aside id="word-toast" class="word-toast" role="dialog" aria-live="polite" aria-labelledby="toast-word" aria-hidden="true">
+      <div class="toast-handle" aria-hidden="true"></div>
+
+      <div class="toast-header">
+        <div>
+          <span class="toast-eyebrow" id="toast-category"></span>
+          <h2 id="toast-word" class="toast-word"></h2>
+        </div>
+        <button type="button" id="btn-toast-close" class="icon-circle-btn" aria-label="Cerrar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <p id="toast-definition" class="toast-definition"></p>
+
+      <div class="toast-actions">
+        <button type="button" id="btn-toast-audio" class="btn btn-soft btn-sm">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+          <span data-i18n="toast.listen">Escuchar</span>
+        </button>
+
+        <button type="button" id="btn-toast-glossary" class="btn btn-soft btn-sm hidden">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+          <span data-i18n="toast.visualGlossary">Ver dibujo (SÍ / NO)</span>
+        </button>
+
+        <button type="button" id="btn-toast-save" class="btn btn-primary btn-sm">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span id="toast-save-label" data-i18n="toast.saveWord">Guardar en Mis palabras</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Notificación flotante -->
+    <div id="status-snackbar" class="snackbar" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="dictionary.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
